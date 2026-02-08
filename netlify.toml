@@ -1,0 +1,10 @@
+# Deploy da pasta atual como site estático
+[build]
+  publish = "."
+  command = "echo 'Static site - no build needed'"
+
+# Redirecionar SPA-style (opcional): todas as rotas para index.html
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

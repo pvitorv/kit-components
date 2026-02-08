@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="pt-BR" x-data="{ darkMode: localStorage.getItem('darkMode') === 'true' }" x-init="$watch('darkMode', val => localStorage.setItem('darkMode', val))" :class="{ 'dark': darkMode }">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Componentes - Showcase &amp; Docs</title>
+  <link rel="preconnect" href="https://fonts.bunny.net">
+  <link href="https://fonts.bunny.net/css?family=instrument-sans:400,500,600,700" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class' };</script>
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3/dist/cdn.min.js"></script>
+  <style>
+    body { font-family: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif; }
+  </style>
+</head>
+<body class="min-h-screen bg-gray-50 dark:bg-gray-950 text-gray-900 dark:text-gray-100 transition-colors duration-300">
+
+  <!-- NAVBAR -->
+  <nav class="sticky top-0 z-40 backdrop-blur-md bg-white/70 dark:bg-gray-900/70 border-b border-white/20 dark:border-gray-700/30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <div class="flex items-center gap-8">
+          <a href="#" class="text-xl font-bold text-gray-900 dark:text-white">Meu App</a>
+          <div class="hidden md:flex items-center gap-1">
+            <a href="#navegacao" class="px-3 py-2 text-sm rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-700 dark:text-gray-300 transition-colors">Navegacao</a>
+            <a href="#cards" class="px-3 py-2 text-sm rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-700 dark:text-gray-300 transition-colors">Cards</a>
+            <a href="#forms" class="px-3 py-2 text-sm rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-700 dark:text-gray-300 transition-colors">Formularios</a>
+            <a href="#feedback" class="px-3 py-2 text-sm rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-700 dark:text-gray-300 transition-colors">Feedback</a>
+            <a href="#interativo" class="px-3 py-2 text-sm rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-700 dark:text-gray-300 transition-colors">Interativo</a>
+          </div>
+        </div>
+        <div class="flex items-center gap-3">
+          <div class="relative w-48 hidden md:block">
+            <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400 dark:text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+            <input type="search" placeholder="Buscar..." class="w-full pl-10 pr-4 py-2.5 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-500 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+          </div>
+          <button x-on:click="darkMode = !darkMode" class="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-600 dark:text-gray-400 transition-colors" title="Alternar tema">
+            <svg x-show="darkMode" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+            <svg x-show="!darkMode" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+          </button>
+          <div class="w-8 h-8 rounded-full bg-gray-200 dark:bg-gray-700 flex items-center justify-center text-sm font-semibold text-gray-600 dark:text-gray-300 shrink-0">PV</div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <div class="max-w-5xl mx-auto px-4 py-8 space-y-16">
+
+    <div>
+      <h1 class="text-4xl font-bold text-gray-900 dark:text-white">Showcase &amp; Documentacao</h1>
+      <p class="mt-2 text-lg text-gray-500 dark:text-gray-400">30 componentes reutilizaveis com dark mode. Cada secao mostra o componente ao vivo + codigo para copiar e colar.</p>
+      <div class="mt-4 flex items-start gap-3 p-4 rounded-xl border border-blue-200 dark:border-blue-800 bg-blue-50 dark:bg-blue-900/20 text-blue-800 dark:text-blue-300 text-sm">
+        <svg class="w-5 h-5 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        <p><strong>Versao estatica (Netlify).</strong> Todos os componentes ficam em <strong>resources/views/components/</strong> no projeto Laravel. Copie a pasta inteira para reaproveitar.</p>
+      </div>
+    </div>
+
+    <!-- ========== NAVEGACAO ========== -->
+    <div id="navegacao" class="space-y-12">
+      <h2 class="text-3xl font-bold text-gray-900 dark:text-white border-b border-gray-200 dark:border-gray-700 pb-4">Navegacao</h2>
+
+      <section>
+        <h3 class="text-2xl font-bold mb-2 text-gray-900 dark:text-white">1. Navbar <span class="inline-flex items-center font-medium rounded-md px-2.5 py-1 text-xs bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300">x-app-navbar</span></h3>
+        <p class="text-gray-500 dark:text-gray-400 mb-4">Barra de navegacao sticky. Slots para links (esquerda) e acoes (direita). 3 variantes visuais.</p>
+        <div class="rounded-2xl shadow-lg bg-gray-50 dark:bg-gray-800/50 p-0">
+          <div class="p-4 border-b border-gray-200 dark:border-gray-700 text-sm text-gray-500 dark:text-gray-400">A navbar acima desta pagina e um exemplo ao vivo.</div>
+          <pre class="p-4 text-sm text-gray-700 dark:text-gray-300 overflow-x-auto"><code>&lt;x-app-navbar brand="Meu App" variant="glass"&gt;
+    &lt;x-slot:links&gt;
+        &lt;a href="/"&gt;Home&lt;/a&gt;
+        &lt;a href="/sobre"&gt;Sobre&lt;/a&gt;
+    &lt;/x-slot:links&gt;
+
+    &lt;x-app-theme-toggle /&gt;
+    &lt;x-app-avatar initials="PV" size="sm" /&gt;
+&lt;/x-app-navbar&gt;</code></pre>
+        </div>
+        <div class="mt-3 text-sm text-gray-600 dark:text-gray-400"><strong>Props:</strong> brand (string) | variant (default, glass, dark) &mdash; <strong>Slots:</strong> links, default (direita)</div>
+      </section>
+
+      <section>
+        <h3 class="text-2xl font-bold mb-2 text-gray-900 dark:text-white">2. Sidebar <span class="inline-flex items-center font-medium rounded-md px-2.5 py-1 text-xs bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300">x-app-sidebar</span></h3>
+        <p class="text-gray-500 dark:text-gray-400 mb-4">Barra lateral colapsavel, com icone de marca, grupos de menu, itens com icone/badge, busca e footer com avatar. Clique na seta para recolher.</p>
+        <div class="rounded-2xl shadow-lg bg-gray-50 dark:bg-gray-800/50 p-0">
+          <div class="p-4 border-b border-gray-200 dark:border-gray-700">
+            <div class="flex h-[420px] rounded-xl overflow-hidden border border-gray-200 dark:border-gray-700">
+              <aside x-data="{ collapsed: false }" :class="collapsed ? 'w-[4.5rem]' : 'w-72'" class="h-full bg-white dark:bg-gray-900 border-r border-gray-200 dark:border-gray-800 flex flex-col transition-all duration-300 overflow-hidden">
+                <div class="flex items-center h-16 shrink-0 border-b border-gray-200/60 dark:border-gray-800/60" :class="collapsed ? 'justify-center px-2' : 'gap-3 px-4'">
+                  <button x-on:click="collapsed = !collapsed" class="p-2 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-400 shrink-0" :title="collapsed ? 'Expandir' : 'Recolher'">
+                    <svg class="w-5 h-5 transition-transform duration-300" :class="collapsed ? 'rotate-180' : ''" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 19l-7-7 7-7"/></svg>
+                  </button>
+                  <div x-show="!collapsed" x-transition.opacity class="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center text-white font-bold text-sm shrink-0 shadow-md">M</div>
+                  <span x-show="!collapsed" x-transition.opacity class="font-bold text-lg text-gray-900 dark:text-white truncate">Meu App</span>
+                </div>
+                <div class="px-3 pt-3" x-show="!collapsed" x-transition.opacity>
+                  <div class="relative">
+                    <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400 dark:text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                    <input type="search" placeholder="Buscar..." class="w-full pl-10 pr-4 py-2.5 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-sm text-gray-900 dark:text-gray-100">
+                  </div>
+                </div>
+                <nav class="flex-1 px-3 py-4 space-y-1 overflow-y-auto" x-show="!collapsed" x-transition.opacity>
+                  <p class="px-3 mb-2 text-[11px] font-semibold uppercase tracking-widest text-gray-400 dark:text-gray-500">Principal</p>
+                  <a href="#" class="group flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium bg-blue-50 dark:bg-blue-900/20 text-blue-700 dark:text-blue-300 shadow-sm">Dashboard</a>
+                  <a href="#" class="group flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800">Usuarios</a>
+                  <a href="#" class="group flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800">Mensagens</a>
+                  <p class="px-3 mb-2 mt-4 text-[11px] font-semibold uppercase tracking-widest text-gray-400 dark:text-gray-500">Configuracoes</p>
+                  <a href="#" class="group flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800">Preferencias</a>
+                  <a href="#" class="group flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800">Seguranca</a>
+                </nav>
+                <div class="shrink-0 border-t border-gray-200/60 dark:border-gray-800/60 px-3 py-3">
+                  <div class="flex items-center gap-3" x-show="!collapsed" x-transition.opacity>
+                    <div class="w-8 h-8 rounded-full bg-gray-200 dark:bg-gray-700 flex items-center justify-center text-sm font-semibold text-gray-600 dark:text-gray-300">PV</div>
+                    <div class="min-w-0">
+                      <p class="text-sm font-medium text-gray-900 dark:text-white truncate">Paulo Vitor</p>
+                      <p class="text-xs text-gray-500 dark:text-gray-400 truncate">pv@email.com</p>
+                    </div>
+                  </div>
+                  <div x-show="collapsed" x-transition.opacity class="flex justify-center">
+                    <div class="w-8 h-8 rounded-full bg-gray-200 dark:bg-gray-700 flex items-center justify-center text-sm font-semibold text-gray-600 dark:text-gray-300">PV</div>
+                  </div>
+                </div>
+              </aside>
+              <div class="flex-1 p-6 bg-gray-50 dark:bg-gray-900 flex items-center justify-center text-sm text-gray-400 dark:text-gray-500">Conteudo principal</div>
+            </div>
+          </div>
+          <pre class="p-4 text-sm text-gray-700 dark:text-gray-300 overflow-x-auto"><code>&lt;x-app-sidebar variant="default" brand="Meu App" brandIcon="M"&gt;
+    &lt;x-slot:search&gt;&lt;x-app-search placeholder="Buscar..." /&gt;&lt;/x-slot:search&gt;
+    &lt;x-slot:menu&gt;
+        &lt;x-app-sidebar-group label="Principal"&gt;
+            &lt;x-app-sidebar-item href="/" :active="true" badge="3"&gt;Dashboard&lt;/x-app-sidebar-item&gt;
+            &lt;x-app-sidebar-item href="/users"&gt;Usuarios&lt;/x-app-sidebar-item&gt;
+        &lt;/x-app-sidebar-group&gt;
+    &lt;/x-slot:menu&gt;
+    &lt;x-slot:footer&gt;&lt;x-app-avatar size="sm" initials="PV" /&gt; Paulo Vitor&lt;/x-slot:footer&gt;
+&lt;/x-app-sidebar&gt;</code></pre>
+        </div>
+        <div class="mt-3 text-sm text-gray-600 dark:text-gray-400"><strong>Sidebar Props:</strong> brand | brandIcon | variant (default, glass, dark) &mdash; <strong>Slots:</strong> search, menu, footer</div>
+      </section>
+
+      <section>
+        <h3 class="text-2xl font-bold mb-2 text-gray-900 dark:text-white">3. Breadcrumb <span class="inline-flex items-center font-medium rounded-md px-2.5 py-1 text-xs bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300">x-app-breadcrumb</span></h3>
+        <p class="text-gray-500 dark:text-gray-400 mb-4">Trilha de navegacao. Ultimo item como texto, demais como links.</p>
+        <div class="rounded-2xl shadow-lg bg-gray-50 dark:bg-gray-800/50 p-0">
+          <div class="p-4 border-b border-gray-200 dark:border-gray-700">
+            <nav class="flex items-center space-x-2 text-sm">
+              <a href="#" class="text-blue-600 dark:text-blue-400 hover:underline">Home</a>
+              <svg class="w-4 h-4 text-gray-400 dark:text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+              <a href="#" class="text-blue-600 dark:text-blue-400 hover:underline">Usuarios</a>
+              <svg class="w-4 h-4 text-gray-400 dark:text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+              <span class="text-gray-500 dark:text-gray-400">Editar</span>
+            </nav>
+          </div>
+          <pre class="p-4 text-sm text-gray-700 dark:text-gray-300 overflow-x-auto"><code>&lt;x-app-breadcrumb :items="[
+    ['label' => 'Home', 'url' => '/'],
+    ['label' => 'Usuarios', 'url' => '/usuarios'],
+    ['label' => 'Editar'],
+]" /&gt;</code></pre>
+        </div>
+        <div class="mt-3 text-sm text-gray-600 dark:text-gray-400"><strong>Props:</strong> items (array de ['label' => '...', 'url' => '...'])</div>
+      </section>
+
+      <section>
+        <h3 class="text-2xl font-bold mb-2 text-gray-900 dark:text-white">4. Theme Toggle <span class="inline-flex items-center font-medium rounded-md px-2.5 py-1 text-xs bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300">x-app-theme-toggle</span></h3>
+        <p class="text-gray-500 dark:text-gray-400 mb-4">Botao sol/lua para alternar dark/light mode. Salva no localStorage.</p>
+        <div class="rounded-2xl shadow-lg bg-gray-50 dark:bg-gray-800/50 p-0">
+          <div class="p-4 border-b border-gray-200 dark:border-gray-700 flex items-center gap-3">
+            <button x-on:click="darkMode = !darkMode" class="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-600 dark:text-gray-400">
+              <svg x-show="darkMode" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+              <svg x-show="!darkMode" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+            </button>
+            <span class="text-sm text-gray-500 dark:text-gray-400">Clique para testar (o da navbar tambem funciona)</span>
+          </div>
+          <pre class="p-4 text-sm text-gray-700 dark:text-gray-300 overflow-x-auto"><code>&lt;html x-data="{ darkMode: localStorage.getItem('darkMode') === 'true' }"
+      x-init="$watch('darkMode', val =&gt; localStorage.setItem('darkMode', val))"
+      :class="{ 'dark': darkMode }"&gt;
+&lt;x-app-theme-toggle /&gt;</code></pre>
+        </div>
+      </section>
+    </div>
+
+    <!-- ========== CARDS ========== -->
+    <div id="cards" class="space-y-12">
+      <h2 class="text-3xl font-bold text-gray-900 dark:text-white border-b border-gray-200 dark:border-gray-700 pb-4">Cards</h2>
+
+      <section>
+        <h3 class="text-2xl font-bold mb-2 text-gray-900 dark:text-white">5. Card <span class="inline-flex items-center font-medium rounded-md px-2.5 py-1 text-xs bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300">x-app-card</span></h3>
+        <p class="text-gray-500 dark:text-gray-400 mb-4">Container com titulo, variantes visuais e padding configuravel.</p>
+        <div class="grid md:grid-cols-2 gap-4 mb-4">
+          <div class="rounded-2xl shadow-lg bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 p-6">
+            <h2 class="text-xl font-semibold mb-4 text-gray-800 dark:text-gray-100">Default</h2>
+            <p class="text-gray-600 dark:text-gray-400">Variante padrao.</p>
+          </div>
+          <div class="rounded-2xl shadow-lg backdrop-blur-md bg-white/60 dark:bg-gray-800/60 border border-white/20 dark:border-gray-700/30 p-6">
+            <h2 class="text-xl font-semibold mb-4 text-gray-800 dark:text-gray-100">Glass</h2>
+            <p class="text-gray-600 dark:text-gray-400">Efeito glass.</p>
+          </div>
+          <div class="rounded-2xl shadow-lg bg-gray-50 dark:bg-gray-800/50 p-6">
+            <h2 class="text-xl font-semibold mb-4 text-gray-800 dark:text-gray-100">Flat</h2>
+            <p class="text-gray-600 dark:text-gray-400">Sem borda.</p>
+          </div>
+          <div class="rounded-2xl shadow-lg bg-transparent border border-gray-300 dark:border-gray-600 p-6">
+            <h2 class="text-xl font-semibold mb-4 text-gray-800 dark:text-gray-100">Outline</h2>
+            <p class="text-gray-600 dark:text-gray-400">So borda.</p>
+          </div>
+        </div>
+        <div class="rounded-2xl shadow-lg bg-gray-50 dark:bg-gray-800/50 p-0">
+          <pre class="p-4 text-sm text-gray-700 dark:text-gray-300 overflow-x-auto"><code>&lt;x-app-card title="Titulo"&gt;Conteudo&lt;/x-app-card&gt;
+&lt;x-app-card variant="glass" padding="lg"&gt;Glass com padding grande&lt;/x-app-card&gt;</code></pre>
+        </div>
+        <div class="mt-3 text-sm text-gray-600 dark:text-gray-400"><strong>Props:</strong> title | variant (default, glass, flat, outline) | padding (none, sm, md, lg)</div>
+      </section>
+
+      <section>
+        <h3 class="text-2xl font-bold mb-2 text-gray-900 dark:text-white">6. Glass Card <span class="inline-flex items-center font-medium rounded-md px-2.5 py-1 text-xs bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300">x-app-glass-card</span></h3>
+        <p class="text-gray-500 dark:text-gray-400 mb-4">Card semitransparente dedicado. Controle de intensidade do blur.</p>
+        <div class="p-6 rounded-2xl bg-gradient-to-r from-blue-500 to-purple-600 mb-4">
+          <div class="grid md:grid-cols-2 gap-4">
+            <div class="rounded-2xl shadow-lg border border-white/30 p-6 backdrop-blur-sm bg-white/40 dark:bg-gray-800/40">
+              <h2 class="text-xl font-semibold mb-4 text-gray-800 dark:text-gray-100">Blur SM</h2>
+              <p class="text-sm text-gray-600 dark:text-gray-400">Leve.</p>
+            </div>
+            <div class="rounded-2xl shadow-lg border border-white/30 p-6 backdrop-blur-xl bg-white/70 dark:bg-gray-800/70">
+              <h2 class="text-xl font-semibold mb-4 text-gray-800 dark:text-gray-100">Blur XL</h2>
+              <p class="text-sm text-gray-600 dark:text-gray-400">Pesado.</p>
+            </div>
+          </div>
+        </div>
+        <div class="rounded-2xl shadow-lg bg-gray-50 dark:bg-gray-800/50 p-0">
+          <pre class="p-4 text-sm text-gray-700 dark:text-gray-300 overflow-x-auto"><code>&lt;x-app-glass-card title="Titulo" blur="lg"&gt;Conteudo&lt;/x-app-glass-card&gt;</code></pre>
+        </div>
+        <div class="mt-3 text-sm text-gray-600 dark:text-gray-400"><strong>Props:</strong> title | blur (sm, md, lg, xl)</div>
+      </section>
+
+      <section>
+        <h3 class="text-2xl font-bold mb-2 text-gray-900 dark:text-white">7. Stat Card <span class="inline-flex items-center font-medium rounded-md px-2.5 py-1 text-xs bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300">x-app-stat-card</span></h3>
+        <p class="text-gray-500 dark:text-gray-400 mb-4">Card para metricas com label, valor e indicador de tendencia.</p>
+        <div class="grid sm:grid-cols-3 gap-4 mb-4">
+          <div class="rounded-2xl shadow-lg p-6 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700">
+            <span class="text-sm font-medium text-gray-500 dark:text-gray-400">Usuarios</span>
+            <div class="text-3xl font-bold text-gray-900 dark:text-white mt-1">1.234</div>
+            <div class="flex items-center mt-2 text-sm text-emerald-600 dark:text-emerald-400"><svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7"/></svg>+12% este mes</div>
+          </div>
+          <div class="rounded-2xl shadow-lg p-6 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700">
+            <span class="text-sm font-medium text-gray-500 dark:text-gray-400">Vendas</span>
+            <div class="text-3xl font-bold text-gray-900 dark:text-white mt-1">R$ 45k</div>
+            <div class="flex items-center mt-2 text-sm text-red-600 dark:text-red-400"><svg class="w-4 h-4 mr-1 rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7"/></svg>-3% esta semana</div>
+          </div>
+          <div class="rounded-2xl shadow-lg p-6 backdrop-blur-md bg-white/50 dark:bg-gray-800/50 border border-white/20 dark:border-gray-700/30">
+            <span class="text-sm font-medium text-gray-500 dark:text-gray-400">Tarefas</span>
+            <div class="text-3xl font-bold text-gray-900 dark:text-white mt-1">89</div>
+            <div class="flex items-center mt-2 text-sm text-emerald-600 dark:text-emerald-400">+5 hoje</div>
+          </div>
+        </div>
+        <div class="rounded-2xl shadow-lg bg-gray-50 dark:bg-gray-800/50 p-0">
+          <pre class="p-4 text-sm text-gray-700 dark:text-gray-300 overflow-x-auto"><code>&lt;x-app-stat-card label="Usuarios" value="1.234" trend="+12%" :trendUp="true" /&gt;
+&lt;x-app-stat-card label="Erros" value="23" trend="-5%" :trendUp="false" variant="glass" /&gt;</code></pre>
+        </div>
+        <div class="mt-3 text-sm text-gray-600 dark:text-gray-400"><strong>Props:</strong> label | value | trend | trendUp (bool) | variant (default, glass)</div>
+      </section>
+    </div>
+
+    <!-- ========== FORMULARIOS ========== -->
+    <div id="forms" class="space-y-12">
+      <h2 class="text-3xl font-bold text-gray-900 dark:text-white border-b border-gray-200 dark:border-gray-700 pb-4">Formularios</h2>
+
+      <section>
+        <h3 class="text-2xl font-bold mb-2 text-gray-900 dark:text-white">8. Button <span class="inline-flex items-center font-medium rounded-md px-2.5 py-1 text-xs bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300">x-button</span></h3>
+        <p class="text-gray-500 dark:text-gray-400 mb-4">Botao com 8 variantes de cor e 5 tamanhos. Compativel com wire:click e x-on:click.</p>
+        <div class="rounded-2xl shadow-lg bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 p-6">
+          <div class="flex flex-wrap gap-2 mb-4">
+            <button class="inline-flex items-center justify-center font-medium rounded-lg px-4 py-2 text-sm bg-blue-600 text-white hover:bg-blue-700 dark:bg-blue-500 dark:hover:bg-blue-600 focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 dark:focus:ring-offset-gray-900 transition-all">Primary</button>
+            <button class="inline-flex items-center justify-center font-medium rounded-lg px-4 py-2 text-sm bg-gray-200 text-gray-800 hover:bg-gray-300 dark:bg-gray-700 dark:text-gray-200 dark:hover:bg-gray-600 focus:ring-2 focus:ring-gray-400 focus:ring-offset-2 dark:focus:ring-offset-gray-900">Secondary</button>
+            <button class="inline-flex items-center justify-center font-medium rounded-lg px-4 py-2 text-sm bg-emerald-600 text-white hover:bg-emerald-700 dark:bg-emerald-500 dark:hover:bg-emerald-600 focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2 dark:focus:ring-offset-gray-900">Success</button>
+            <button class="inline-flex items-center justify-center font-medium rounded-lg px-4 py-2 text-sm bg-red-600 text-white hover:bg-red-700 dark:bg-red-500 dark:hover:bg-red-600 focus:ring-2 focus:ring-red-500 focus:ring-offset-2 dark:focus:ring-offset-gray-900">Danger</button>
+            <button class="inline-flex items-center justify-center font-medium rounded-lg px-4 py-2 text-sm bg-amber-500 text-white hover:bg-amber-600 dark:bg-amber-400 dark:text-gray-900 focus:ring-2 focus:ring-amber-500 focus:ring-offset-2 dark:focus:ring-offset-gray-900">Warning</button>
+            <button class="inline-flex items-center justify-center font-medium rounded-lg px-4 py-2 text-sm bg-transparent text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800 focus:ring-2 focus:ring-gray-400 focus:ring-offset-2 dark:focus:ring-offset-gray-900">Ghost</button>
+            <button class="inline-flex items-center justify-center font-medium rounded-lg px-4 py-2 text-sm border border-gray-300 text-gray-700 hover:bg-gray-50 dark:border-gray-600 dark:text-gray-300 dark:hover:bg-gray-800 focus:ring-2 focus:ring-gray-400 focus:ring-offset-2 dark:focus:ring-offset-gray-900">Outline</button>
+            <button class="inline-flex items-center justify-center font-medium rounded-lg px-4 py-2 text-sm backdrop-blur-sm bg-white/20 text-white border border-white/30 hover:bg-white/30 dark:border-white/30 focus:ring-2 focus:ring-white/50 focus:ring-offset-2 dark:focus:ring-offset-gray-900">Glass</button>
+          </div>
+          <div class="flex items-center gap-4 my-4">
+            <div class="flex-1 h-px bg-gray-200 dark:bg-gray-700"></div>
+            <span class="text-sm text-gray-500 dark:text-gray-400">Tamanhos</span>
+            <div class="flex-1 h-px bg-gray-200 dark:bg-gray-700"></div>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button class="inline-flex items-center justify-center font-medium rounded-lg px-2 py-1 text-xs bg-blue-600 text-white hover:bg-blue-700 focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 dark:focus:ring-offset-gray-900">XS</button>
+            <button class="inline-flex items-center justify-center font-medium rounded-lg px-3 py-1.5 text-sm bg-blue-600 text-white hover:bg-blue-700 focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 dark:focus:ring-offset-gray-900">SM</button>
+            <button class="inline-flex items-center justify-center font-medium rounded-lg px-4 py-2 text-sm bg-blue-600 text-white hover:bg-blue-700 focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 dark:focus:ring-offset-gray-900">MD</button>
+            <button class="inline-flex items-center justify-center font-medium rounded-lg px-5 py-2.5 text-base bg-blue-600 text-white hover:bg-blue-700 focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 dark:focus:ring-offset-gray-900">LG</button>
+            <button class="inline-flex items-center justify-center font-medium rounded-lg px-6 py-3 text-lg bg-blue-600 text-white hover:bg-blue-700 focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 dark:focus:ring-offset-gray-900">XL</button>
+          </div>
+        </div>
+        <div class="rounded-2xl shadow-lg bg-gray-50 dark:bg-gray-800/50 p-0 mt-4">
+          <pre class="p-4 text-sm text-gray-700 dark:text-gray-300 overflow-x-auto"><code>&lt;x-button&gt;Primary&lt;/x-button&gt;
+&lt;x-button variant="danger" size="sm"&gt;Excluir&lt;/x-button&gt;
+&lt;x-button variant="ghost" wire:click="cancelar"&gt;Cancelar&lt;/x-button&gt;
+&lt;x-button variant="glass"&gt;Glass&lt;/x-button&gt;</code></pre>
+        </div>
+        <div class="mt-3 text-sm text-gray-600 dark:text-gray-400"><strong>Props:</strong> variant (primary, secondary, success, danger, warning, ghost, outline, glass) | size (xs, sm, md, lg, xl)</div>
+      </section>
+
+      <section>
+        <h3 class="text-2xl font-bold mb-2 text-gray-900 dark:text-white">9-15. Campos de Formulario</h3>
+        <p class="text-gray-500 dark:text-gray-400 mb-4">Input, Textarea, Select, Search, Checkbox, Radio e Toggle. Todos compativeis com wire:model.</p>
+        <div class="rounded-2xl shadow-lg bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 p-6">
+          <div class="space-y-4 max-w-md">
+            <div>
+              <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Nome</label>
+              <input type="text" placeholder="Seu nome" class="w-full px-4 py-2.5 rounded-lg border border-gray-300 dark:border-gray-600 focus:ring-2 focus:ring-blue-500 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100">
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Com erro</label>
+              <input type="text" value="abc" class="w-full px-4 py-2.5 rounded-lg border border-red-400 dark:border-red-500 focus:ring-2 focus:ring-red-500 bg-red-50 dark:bg-red-900/20 text-gray-900 dark:text-gray-100">
+              <p class="mt-1 text-sm text-red-600 dark:text-red-400">Minimo 5 caracteres.</p>
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Mensagem</label>
+              <textarea rows="4" placeholder="Escreva..." class="w-full px-4 py-2.5 rounded-lg border border-gray-300 dark:border-gray-600 focus:ring-2 focus:ring-blue-500 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 resize-y"></textarea>
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Pais</label>
+              <select class="w-full px-4 py-2.5 rounded-lg border border-gray-300 dark:border-gray-600 focus:ring-2 focus:ring-blue-500 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 cursor-pointer appearance-none">
+                <option value="">Selecione...</option>
+                <option value="br">Brasil</option>
+                <option value="us">EUA</option>
+                <option value="pt">Portugal</option>
+              </select>
+            </div>
+            <div class="relative">
+              <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400 dark:text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+              <input type="search" placeholder="Buscar registros..." class="w-full pl-10 pr-4 py-2.5 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 text-sm focus:ring-2 focus:ring-blue-500">
+            </div>
+            <div class="flex items-center gap-4 pt-2">
+              <div class="flex-1 h-px bg-gray-200 dark:bg-gray-700"></div>
+              <span class="text-sm text-gray-500 dark:text-gray-400">Opcoes</span>
+              <div class="flex-1 h-px bg-gray-200 dark:bg-gray-700"></div>
+            </div>
+            <div class="space-y-2">
+              <label class="inline-flex items-center gap-2 cursor-pointer"><input type="checkbox" class="w-4.5 h-4.5 rounded border-gray-300 dark:border-gray-600 text-blue-600 bg-white dark:bg-gray-800 focus:ring-blue-500"><span class="text-sm text-gray-700 dark:text-gray-300">Aceito os termos</span></label>
+              <label class="inline-flex items-center gap-2 cursor-pointer"><input type="checkbox" checked class="w-4.5 h-4.5 rounded border-gray-300 dark:border-gray-600 text-blue-600 bg-white dark:bg-gray-800 focus:ring-blue-500"><span class="text-sm text-gray-700 dark:text-gray-300">Newsletter</span></label>
+            </div>
+            <div class="flex gap-4">
+              <label class="inline-flex items-center gap-2 cursor-pointer"><input type="radio" name="plano" value="free" checked class="w-4.5 h-4.5 border-gray-300 dark:border-gray-600 text-blue-600 bg-white dark:bg-gray-800 focus:ring-blue-500"><span class="text-sm text-gray-700 dark:text-gray-300">Free</span></label>
+              <label class="inline-flex items-center gap-2 cursor-pointer"><input type="radio" name="plano" value="pro" class="w-4.5 h-4.5 border-gray-300 dark:border-gray-600 text-blue-600 bg-white dark:bg-gray-800 focus:ring-blue-500"><span class="text-sm text-gray-700 dark:text-gray-300">Pro</span></label>
+            </div>
+            <label class="inline-flex items-center gap-3 cursor-pointer">
+              <span class="relative w-11 h-6 rounded-full bg-blue-600 dark:bg-blue-500 flex items-center"><span class="absolute right-0.5 w-5 h-5 bg-white rounded-full shadow translate-x-5"></span></span>
+              <span class="text-sm text-gray-700 dark:text-gray-300">Notificacoes</span>
+            </label>
+          </div>
+        </div>
+        <div class="rounded-2xl shadow-lg bg-gray-50 dark:bg-gray-800/50 p-0 mt-4">
+          <pre class="p-4 text-sm text-gray-700 dark:text-gray-300 overflow-x-auto"><code>&lt;x-app-input label="Email" type="email" placeholder="email@ex.com" hint="Dica" /&gt;
+&lt;x-app-textarea label="Bio" wire:model="bio" rows="6" /&gt;
+&lt;x-app-select label="Pais" :options="['br' => 'Brasil']" wire:model="pais" /&gt;
+&lt;x-app-search wire:model.live.debounce.300ms="busca" /&gt;
+&lt;x-app-checkbox label="Aceito os termos" wire:model="termos" /&gt;
+&lt;x-app-radio name="plano" label="Pro" value="pro" wire:model="plano" /&gt;
+&lt;x-app-toggle label="Ativar" :checked="true" /&gt;</code></pre>
+        </div>
+        <div class="mt-3 text-sm text-gray-600 dark:text-gray-400"><strong>Props comuns:</strong> label | error | hint &mdash; Todos aceitam wire:model e atributos HTML</div>
+      </section>
+    </div>
+
+    <!-- ========== FEEDBACK ========== -->
+    <div id="feedback" class="space-y-12">
+      <h2 class="text-3xl font-bold text-gray-900 dark:text-white border-b border-gray-200 dark:border-gray-700 pb-4">Feedback</h2>
+
+      <section>
+        <h3 class="text-2xl font-bold mb-2 text-gray-900 dark:text-white">16. Alert <span class="inline-flex items-center font-medium rounded-md px-2.5 py-1 text-xs bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300">x-app-alert</span></h3>
+        <p class="text-gray-500 dark:text-gray-400 mb-4">Alerta com icone, titulo e botao de fechar opcional.</p>
+        <div class="rounded-2xl shadow-lg bg-gray-50 dark:bg-gray-800/50 p-0">
+          <div class="p-4 border-b border-gray-200 dark:border-gray-700 space-y-3">
+            <div class="flex items-start gap-3 p-4 rounded-xl border border-blue-200 dark:border-blue-800 bg-blue-50 dark:bg-blue-900/20 text-blue-800 dark:text-blue-300 text-sm"><svg class="w-5 h-5 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg><div><strong>Info</strong><br>Mensagem informativa.</div></div>
+            <div class="flex items-start gap-3 p-4 rounded-xl border border-emerald-200 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-900/20 text-emerald-800 dark:text-emerald-300 text-sm"><svg class="w-5 h-5 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg><div><strong>Sucesso</strong><br>Salvo com sucesso!</div></div>
+            <div class="flex items-start gap-3 p-4 rounded-xl border border-amber-200 dark:border-amber-800 bg-amber-50 dark:bg-amber-900/20 text-amber-800 dark:text-amber-300 text-sm"><svg class="w-5 h-5 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg><div>Atencao! Clique no X para fechar.</div><button class="ml-auto p-1 rounded hover:bg-amber-200/50 dark:hover:bg-amber-800/50">×</button></div>
+            <div class="flex items-start gap-3 p-4 rounded-xl border border-red-200 dark:border-red-800 bg-red-50 dark:bg-red-900/20 text-red-800 dark:text-red-300 text-sm"><svg class="w-5 h-5 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg><div><strong>Erro</strong><br>Algo deu errado.</div><button class="ml-auto p-1 rounded hover:bg-red-200/50 dark:hover:bg-red-800/50">×</button></div>
+          </div>
+          <pre class="p-4 text-sm text-gray-700 dark:text-gray-300 overflow-x-auto"><code>&lt;x-app-alert variant="success" title="Sucesso"&gt;Salvo!&lt;/x-app-alert&gt;
+&lt;x-app-alert variant="danger" :dismissible="true"&gt;Erro.&lt;/x-app-alert&gt;</code></pre>
+        </div>
+        <div class="mt-3 text-sm text-gray-600 dark:text-gray-400"><strong>Props:</strong> variant (info, success, warning, danger) | title | dismissible (bool)</div>
+      </section>
+
+      <section>
+        <h3 class="text-2xl font-bold mb-2 text-gray-900 dark:text-white">17. Badge <span class="inline-flex items-center font-medium rounded-md px-2.5 py-1 text-xs bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300">x-app-badge</span></h3>
+        <p class="text-gray-500 dark:text-gray-400 mb-4">Etiqueta para status ou categorias.</p>
+        <div class="rounded-2xl shadow-lg bg-gray-50 dark:bg-gray-800/50 p-0">
+          <div class="p-4 border-b border-gray-200 dark:border-gray-700">
+            <div class="flex flex-wrap gap-2">
+              <span class="inline-flex items-center font-medium rounded-md px-2.5 py-1 text-xs bg-gray-100 text-gray-700 dark:bg-gray-700 dark:text-gray-300">Default</span>
+              <span class="inline-flex items-center font-medium rounded-md px-2.5 py-1 text-xs bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300">Primary</span>
+              <span class="inline-flex items-center font-medium rounded-full px-2.5 py-1 text-xs bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300">Ativo</span>
+              <span class="inline-flex items-center font-medium rounded-md px-2.5 py-1 text-xs bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300">Pendente</span>
+              <span class="inline-flex items-center font-medium rounded-md px-3 py-1.5 text-sm bg-red-100 text-red-700 dark:bg-red-900/40 dark:text-red-300">Urgente</span>
+            </div>
+          </div>
+          <pre class="p-4 text-sm text-gray-700 dark:text-gray-300 overflow-x-auto"><code>&lt;x-app-badge variant="success" :rounded="true"&gt;Ativo&lt;/x-app-badge&gt;
+&lt;x-app-badge variant="danger" size="lg"&gt;Urgente&lt;/x-app-badge&gt;</code></pre>
+        </div>
+        <div class="mt-3 text-sm text-gray-600 dark:text-gray-400"><strong>Props:</strong> variant (default, primary, success, warning, danger) | size (sm, md, lg) | rounded (bool)</div>
+      </section>
+
+      <section>
+        <h3 class="text-2xl font-bold mb-2 text-gray-900 dark:text-white">18. Avatar <span class="inline-flex items-center font-medium rounded-md px-2.5 py-1 text-xs bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300">x-app-avatar</span></h3>
+        <p class="text-gray-500 dark:text-gray-400 mb-4">Foto, iniciais ou icone generico.</p>
+        <div class="rounded-2xl shadow-lg bg-gray-50 dark:bg-gray-800/50 p-0">
+          <div class="p-4 border-b border-gray-200 dark:border-gray-700">
+            <div class="flex items-center gap-3">
+              <div class="w-6 h-6 rounded-full bg-gray-200 dark:bg-gray-700 flex items-center justify-center text-[10px] font-semibold text-gray-600 dark:text-gray-300 shrink-0">A</div>
+              <div class="w-8 h-8 rounded-full bg-gray-200 dark:bg-gray-700 flex items-center justify-center text-sm font-semibold text-gray-600 dark:text-gray-300 shrink-0">BC</div>
+              <div class="w-10 h-10 rounded-full bg-gray-200 dark:bg-gray-700 flex items-center justify-center text-sm font-semibold text-gray-600 dark:text-gray-300 shrink-0">DE</div>
+              <div class="w-12 h-12 rounded-full bg-gray-200 dark:bg-gray-700 flex items-center justify-center text-base font-semibold text-gray-600 dark:text-gray-300 shrink-0">FG</div>
+              <div class="w-14 h-14 rounded-full bg-gray-200 dark:bg-gray-700 flex items-center justify-center text-gray-400 dark:text-gray-500 shrink-0"><svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg></div>
+            </div>
+          </div>
+          <pre class="p-4 text-sm text-gray-700 dark:text-gray-300 overflow-x-auto"><code>&lt;x-app-avatar src="/foto.jpg" alt="Joao" size="lg" /&gt;
+&lt;x-app-avatar initials="PV" size="md" /&gt;
+&lt;x-app-avatar size="sm" /&gt;  &lt;!-- icone generico --&gt;</code></pre>
+        </div>
+        <div class="mt-3 text-sm text-gray-600 dark:text-gray-400"><strong>Props:</strong> src | alt | initials | size (xs, sm, md, lg, xl)</div>
+      </section>
+
+      <section>
+        <h3 class="text-2xl font-bold mb-2 text-gray-900 dark:text-white">19. Spinner <span class="inline-flex items-center font-medium rounded-md px-2.5 py-1 text-xs bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300">x-app-spinner</span></h3>
+        <p class="text-gray-500 dark:text-gray-400 mb-4">Indicador de carregamento. Ideal com wire:loading.</p>
+        <div class="rounded-2xl shadow-lg bg-gray-50 dark:bg-gray-800/50 p-0">
+          <div class="p-4 border-b border-gray-200 dark:border-gray-700 flex items-center gap-4">
+            <svg class="w-5 h-5 animate-spin text-blue-600 dark:text-blue-400" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"/><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"/></svg>
+            <svg class="w-6 h-6 animate-spin text-blue-600 dark:text-blue-400" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"/><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"/></svg>
+            <svg class="w-8 h-8 animate-spin text-blue-600 dark:text-blue-400" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"/><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"/></svg>
+            <svg class="w-10 h-10 animate-spin text-gray-500 dark:text-gray-400" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"/><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"/></svg>
+          </div>
+          <pre class="p-4 text-sm text-gray-700 dark:text-gray-300 overflow-x-auto"><code>&lt;x-app-spinner size="md" /&gt;
+&lt;div wire:loading&gt;&lt;x-app-spinner size="sm" /&gt;&lt;/div&gt;</code></pre>
+        </div>
+        <div class="mt-3 text-sm text-gray-600 dark:text-gray-400"><strong>Props:</strong> size (sm, md, lg, xl) | color (blue, white, gray)</div>
+      </section>
+
+      <section>
+        <h3 class="text-2xl font-bold mb-2 text-gray-900 dark:text-white">20. Progress <span class="inline-flex items-center font-medium rounded-md px-2.5 py-1 text-xs bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300">x-app-progress</span></h3>
+        <p class="text-gray-500 dark:text-gray-400 mb-4">Barra de progresso com label e cores.</p>
+        <div class="rounded-2xl shadow-lg bg-gray-50 dark:bg-gray-800/50 p-0">
+          <div class="p-4 border-b border-gray-200 dark:border-gray-700 space-y-3">
+            <div><div class="flex justify-between text-sm mb-1"><span class="text-gray-600 dark:text-gray-400">Upload</span><span class="font-medium text-gray-900 dark:text-white">25%</span></div><div class="h-2 rounded-full bg-gray-200 dark:bg-gray-700 overflow-hidden"><div class="h-full rounded-full bg-blue-600 dark:bg-blue-500 transition-all" style="width:25%"></div></div></div>
+            <div><div class="flex justify-between text-sm mb-1"><span class="text-gray-600 dark:text-gray-400">Processando</span><span class="font-medium text-gray-900 dark:text-white">60%</span></div><div class="h-2 rounded-full bg-gray-200 dark:bg-gray-700 overflow-hidden"><div class="h-full rounded-full bg-amber-500 dark:bg-amber-400 transition-all" style="width:60%"></div></div></div>
+            <div><div class="flex justify-between text-sm mb-1"><span class="text-gray-600 dark:text-gray-400">Quase la!</span><span class="font-medium text-gray-900 dark:text-white">90%</span></div><div class="h-2 rounded-full bg-gray-200 dark:bg-gray-700 overflow-hidden"><div class="h-full rounded-full bg-emerald-600 dark:bg-emerald-500 transition-all" style="width:90%"></div></div></div>
+          </div>
+          <pre class="p-4 text-sm text-gray-700 dark:text-gray-300 overflow-x-auto"><code>&lt;x-app-progress :value="65" :showLabel="true" color="green"&gt;Download&lt;/x-app-progress&gt;
+&lt;x-app-progress :value="30" size="sm" color="red" /&gt;</code></pre>
+        </div>
+        <div class="mt-3 text-sm text-gray-600 dark:text-gray-400"><strong>Props:</strong> value | max (100) | size (sm, md, lg) | color (blue, green, red, amber, purple) | showLabel (bool)</div>
+      </section>
+
+      <section>
+        <h3 class="text-2xl font-bold mb-2 text-gray-900 dark:text-white">21. Empty State <span class="inline-flex items-center font-medium rounded-md px-2.5 py-1 text-xs bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300">x-app-empty-state</span></h3>
+        <p class="text-gray-500 dark:text-gray-400 mb-4">Placeholder para listas/tabelas vazias.</p>
+        <div class="rounded-2xl shadow-lg bg-gray-50 dark:bg-gray-800/50 p-0">
+          <div class="p-4 border-b border-gray-200 dark:border-gray-700">
+            <div class="py-12 text-center">
+              <svg class="mx-auto w-12 h-12 text-gray-400 dark:text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4"/></svg>
+              <h3 class="mt-4 text-lg font-semibold text-gray-900 dark:text-white">Sem resultados</h3>
+              <p class="mt-2 text-sm text-gray-500 dark:text-gray-400">Nenhum registro encontrado.</p>
+              <button class="mt-4 inline-flex items-center justify-center font-medium rounded-lg px-3 py-1.5 text-sm bg-blue-600 text-white hover:bg-blue-700 focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 dark:focus:ring-offset-gray-900">Limpar filtros</button>
+            </div>
+          </div>
+          <pre class="p-4 text-sm text-gray-700 dark:text-gray-300 overflow-x-auto"><code>&lt;x-app-empty-state title="Sem resultados" description="Tente outra busca."&gt;
+    &lt;x-button size="sm"&gt;Limpar&lt;/x-button&gt;
+&lt;/x-app-empty-state&gt;</code></pre>
+        </div>
+        <div class="mt-3 text-sm text-gray-600 dark:text-gray-400"><strong>Props:</strong> title | description</div>
+      </section>
+
+      <section>
+        <h3 class="text-2xl font-bold mb-2 text-gray-900 dark:text-white">22. Divider <span class="inline-flex items-center font-medium rounded-md px-2.5 py-1 text-xs bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300">x-app-divider</span></h3>
+        <p class="text-gray-500 dark:text-gray-400 mb-4">Separador com texto central opcional.</p>
+        <div class="rounded-2xl shadow-lg bg-gray-50 dark:bg-gray-800/50 p-0">
+          <div class="p-4 border-b border-gray-200 dark:border-gray-700 space-y-4">
+            <div class="flex items-center"><div class="flex-1 h-px bg-gray-200 dark:bg-gray-700"></div><div class="flex-1 h-px bg-gray-200 dark:bg-gray-700"></div></div>
+            <div class="flex items-center gap-4"><div class="flex-1 h-px bg-gray-200 dark:bg-gray-700"></div><span class="text-sm text-gray-500 dark:text-gray-400">ou continue com</span><div class="flex-1 h-px bg-gray-200 dark:bg-gray-700"></div></div>
+          </div>
+          <pre class="p-4 text-sm text-gray-700 dark:text-gray-300 overflow-x-auto"><code>&lt;x-app-divider /&gt;
+&lt;x-app-divider text="ou" /&gt;</code></pre>
+        </div>
+        <div class="mt-3 text-sm text-gray-600 dark:text-gray-400"><strong>Props:</strong> text (string|null)</div>
+      </section>
+    </div>
+
+    <!-- ========== INTERATIVO ========== -->
+    <div id="interativo" class="space-y-12">
+      <h2 class="text-3xl font-bold text-gray-900 dark:text-white border-b border-gray-200 dark:border-gray-700 pb-4">Interativo</h2>
+
+      <section>
+        <h3 class="text-2xl font-bold mb-2 text-gray-900 dark:text-white">23. Modal <span class="inline-flex items-center font-medium rounded-md px-2.5 py-1 text-xs bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300">x-app-modal</span></h3>
+        <p class="text-gray-500 dark:text-gray-400 mb-4">5 tamanhos + versao glass. Abre via $dispatch, fecha com ESC ou clique no overlay.</p>
+        <div class="rounded-2xl shadow-lg bg-gray-50 dark:bg-gray-800/50 p-0">
+          <div class="p-4 border-b border-gray-200 dark:border-gray-700">
+            <div class="flex flex-wrap gap-3" x-data>
+              <button class="inline-flex items-center justify-center font-medium rounded-lg px-4 py-2 text-sm bg-blue-600 text-white hover:bg-blue-700" x-on:click="$dispatch('open-modal-sm')">Small</button>
+              <button class="inline-flex items-center justify-center font-medium rounded-lg px-4 py-2 text-sm bg-gray-200 text-gray-800 hover:bg-gray-300 dark:bg-gray-700 dark:text-gray-200 dark:hover:bg-gray-600" x-on:click="$dispatch('open-modal-md')">Medium</button>
+              <button class="inline-flex items-center justify-center font-medium rounded-lg px-4 py-2 text-sm bg-emerald-600 text-white hover:bg-emerald-700" x-on:click="$dispatch('open-modal-lg')">Large</button>
+              <button class="inline-flex items-center justify-center font-medium rounded-lg px-4 py-2 text-sm bg-amber-500 text-white hover:bg-amber-600" x-on:click="$dispatch('open-modal-xl')">XL</button>
+              <button class="inline-flex items-center justify-center font-medium rounded-lg px-4 py-2 text-sm border border-gray-300 text-gray-700 hover:bg-gray-50 dark:border-gray-600 dark:text-gray-300 dark:hover:bg-gray-800" x-on:click="$dispatch('open-modal-glass')">Glass</button>
+            </div>
+          </div>
+          <pre class="p-4 text-sm text-gray-700 dark:text-gray-300 overflow-x-auto"><code>&lt;div x-data&gt;
+    &lt;x-button x-on:click="$dispatch('open-meu-modal')"&gt;Abrir&lt;/x-button&gt;
+&lt;/div&gt;
+&lt;x-app-modal name="meu-modal" size="lg" variant="glass"&gt;
+    &lt;h3&gt;Titulo&lt;/h3&gt;
+    &lt;p&gt;Conteudo.&lt;/p&gt;
+&lt;/x-app-modal&gt;</code></pre>
+        </div>
+        <div class="mt-3 text-sm text-gray-600 dark:text-gray-400"><strong>Props:</strong> name (unico) | size (sm, md, lg, xl, full) | variant (default, glass) &mdash; Abrir: $dispatch('open-NOME') &mdash; Fechar: $dispatch('close-NOME') ou ESC</div>
+      </section>
+
+      <section>
+        <h3 class="text-2xl font-bold mb-2 text-gray-900 dark:text-white">24. Dropdown <span class="inline-flex items-center font-medium rounded-md px-2.5 py-1 text-xs bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300">x-app-dropdown</span></h3>
+        <p class="text-gray-500 dark:text-gray-400 mb-4">Menu suspenso. Fecha ao clicar fora.</p>
+        <div class="rounded-2xl shadow-lg bg-gray-50 dark:bg-gray-800/50 p-0">
+          <div class="p-4 border-b border-gray-200 dark:border-gray-700">
+            <div class="relative inline-block" x-data="{ open: false }">
+              <button x-on:click="open = !open" class="inline-flex items-center justify-center font-medium rounded-lg px-4 py-2 text-sm border border-gray-300 text-gray-700 hover:bg-gray-50 dark:border-gray-600 dark:text-gray-300 dark:hover:bg-gray-800">Opcoes <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></button>
+              <div x-show="open" x-on:click.outside="open = false" x-transition class="absolute left-0 mt-1 w-56 rounded-xl shadow-lg bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 py-1 z-50">
+                <a href="#" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700">Perfil</a>
+                <a href="#" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700">Config</a>
+                <hr class="border-gray-200 dark:border-gray-700 my-1">
+                <a href="#" class="block px-4 py-2 text-sm text-red-600 dark:text-red-400 hover:bg-gray-100 dark:hover:bg-gray-700">Sair</a>
+              </div>
+            </div>
+          </div>
+          <pre class="p-4 text-sm text-gray-700 dark:text-gray-300 overflow-x-auto"><code>&lt;x-app-dropdown align="right" width="w-56"&gt;
+    &lt;x-slot:trigger&gt;&lt;x-button&gt;Menu&lt;/x-button&gt;&lt;/x-slot:trigger&gt;
+    &lt;a href="#" class="block px-4 py-2 text-sm hover:bg-gray-100"&gt;Item&lt;/a&gt;
+&lt;/x-app-dropdown&gt;</code></pre>
+        </div>
+        <div class="mt-3 text-sm text-gray-600 dark:text-gray-400"><strong>Props:</strong> align (left, right) | width &mdash; <strong>Slots:</strong> trigger, default</div>
+      </section>
+
+      <section>
+        <h3 class="text-2xl font-bold mb-2 text-gray-900 dark:text-white">25. Tabs <span class="inline-flex items-center font-medium rounded-md px-2.5 py-1 text-xs bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300">x-app-tabs</span></h3>
+        <p class="text-gray-500 dark:text-gray-400 mb-4">Abas com Alpine. Use x-show="tab === 'chave'" no conteudo.</p>
+        <div class="rounded-2xl shadow-lg bg-gray-50 dark:bg-gray-800/50 p-0">
+          <div class="p-4 border-b border-gray-200 dark:border-gray-700">
+            <div x-data="{ tab: 'geral' }" class="space-y-4">
+              <div class="flex gap-1 border-b border-gray-200 dark:border-gray-700">
+                <button x-on:click="tab = 'geral'" :class="tab === 'geral' ? 'border-blue-500 text-blue-600 dark:text-blue-400' : 'border-transparent text-gray-500 dark:text-gray-400'" class="px-4 py-2.5 text-sm font-medium border-b-2 -mb-px">Geral</button>
+                <button x-on:click="tab = 'seguranca'" :class="tab === 'seguranca' ? 'border-blue-500 text-blue-600 dark:text-blue-400' : 'border-transparent text-gray-500 dark:text-gray-400'" class="px-4 py-2.5 text-sm font-medium border-b-2 -mb-px">Seguranca</button>
+                <button x-on:click="tab = 'notif'" :class="tab === 'notif' ? 'border-blue-500 text-blue-600 dark:text-blue-400' : 'border-transparent text-gray-500 dark:text-gray-400'" class="px-4 py-2.5 text-sm font-medium border-b-2 -mb-px">Notificacoes</button>
+              </div>
+              <div x-show="tab === 'geral'"><p class="text-gray-600 dark:text-gray-400">Aba Geral.</p></div>
+              <div x-show="tab === 'seguranca'" style="display:none;"><p class="text-gray-600 dark:text-gray-400">Aba Seguranca.</p></div>
+              <div x-show="tab === 'notif'" style="display:none;"><p class="text-gray-600 dark:text-gray-400">Aba Notificacoes.</p></div>
+            </div>
+          </div>
+          <pre class="p-4 text-sm text-gray-700 dark:text-gray-300 overflow-x-auto"><code>&lt;x-app-tabs :tabs="['a' => 'Aba 1', 'b' => 'Aba 2']" active="a"&gt;
+    &lt;div x-show="tab === 'a'"&gt;Conteudo 1&lt;/div&gt;
+    &lt;div x-show="tab === 'b'" style="display:none;"&gt;Conteudo 2&lt;/div&gt;
+&lt;/x-app-tabs&gt;</code></pre>
+        </div>
+        <div class="mt-3 text-sm text-gray-600 dark:text-gray-400"><strong>Props:</strong> tabs (array ['chave' => 'Label']) | active &mdash; Variavel Alpine: tab</div>
+      </section>
+
+      <section>
+        <h3 class="text-2xl font-bold mb-2 text-gray-900 dark:text-white">26. Accordion <span class="inline-flex items-center font-medium rounded-md px-2.5 py-1 text-xs bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300">x-app-accordion</span></h3>
+        <p class="text-gray-500 dark:text-gray-400 mb-4">Painel expansivel independente.</p>
+        <div class="rounded-2xl shadow-lg bg-gray-50 dark:bg-gray-800/50 p-0">
+          <div class="p-4 border-b border-gray-200 dark:border-gray-700 space-y-2">
+            <div x-data="{ open: true }" class="rounded-xl border border-gray-200 dark:border-gray-700 overflow-hidden">
+              <button x-on:click="open = !open" class="w-full flex items-center justify-between px-4 py-3 text-left font-medium text-gray-900 dark:text-white bg-gray-50 dark:bg-gray-800/50"><span>O que e Livewire?</span><svg class="w-5 h-5 transition-transform" :class="open && 'rotate-180'" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></button>
+              <div x-show="open"><div class="px-4 py-3 border-t border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-400 text-sm">Framework full-stack para Laravel.</div></div>
+            </div>
+            <div x-data="{ open: false }" class="rounded-xl border border-gray-200 dark:border-gray-700 overflow-hidden">
+              <button x-on:click="open = !open" class="w-full flex items-center justify-between px-4 py-3 text-left font-medium text-gray-900 dark:text-white bg-gray-50 dark:bg-gray-800/50"><span>O que e Alpine?</span><svg class="w-5 h-5 transition-transform" :class="open && 'rotate-180'" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></button>
+              <div x-show="open"><div class="px-4 py-3 border-t border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-400 text-sm">Framework JS leve para interatividade.</div></div>
+            </div>
+          </div>
+          <pre class="p-4 text-sm text-gray-700 dark:text-gray-300 overflow-x-auto"><code>&lt;x-app-accordion title="Pergunta" :open="true"&gt;Resposta.&lt;/x-app-accordion&gt;</code></pre>
+        </div>
+        <div class="mt-3 text-sm text-gray-600 dark:text-gray-400"><strong>Props:</strong> title | open (bool)</div>
+      </section>
+
+      <section>
+        <h3 class="text-2xl font-bold mb-2 text-gray-900 dark:text-white">27. Tooltip <span class="inline-flex items-center font-medium rounded-md px-2.5 py-1 text-xs bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300">x-app-tooltip</span></h3>
+        <p class="text-gray-500 dark:text-gray-400 mb-4">Dica ao passar o mouse. 4 posicoes.</p>
+        <div class="rounded-2xl shadow-lg bg-gray-50 dark:bg-gray-800/50 p-0">
+          <div class="p-4 border-b border-gray-200 dark:border-gray-700 flex gap-6 flex-wrap">
+            <div class="relative group"><button class="inline-flex items-center justify-center font-medium rounded-lg px-3 py-1.5 text-sm border border-gray-300 text-gray-700 hover:bg-gray-50 dark:border-gray-600 dark:text-gray-300">Top</button><span class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 px-2 py-1 text-xs rounded bg-gray-900 dark:bg-gray-700 text-white whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">Em cima</span></div>
+            <div class="relative group"><button class="inline-flex items-center justify-center font-medium rounded-lg px-3 py-1.5 text-sm border border-gray-300 text-gray-700 hover:bg-gray-50 dark:border-gray-600 dark:text-gray-300">Bottom</button><span class="absolute top-full left-1/2 -translate-x-1/2 mt-2 px-2 py-1 text-xs rounded bg-gray-900 dark:bg-gray-700 text-white whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">Embaixo</span></div>
+            <div class="relative group"><button class="inline-flex items-center justify-center font-medium rounded-lg px-3 py-1.5 text-sm border border-gray-300 text-gray-700 hover:bg-gray-50 dark:border-gray-600 dark:text-gray-300">Left</button><span class="absolute right-full top-1/2 -translate-y-1/2 mr-2 px-2 py-1 text-xs rounded bg-gray-900 dark:bg-gray-700 text-white whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">Esquerda</span></div>
+            <div class="relative group"><button class="inline-flex items-center justify-center font-medium rounded-lg px-3 py-1.5 text-sm border border-gray-300 text-gray-700 hover:bg-gray-50 dark:border-gray-600 dark:text-gray-300">Right</button><span class="absolute left-full top-1/2 -translate-y-1/2 ml-2 px-2 py-1 text-xs rounded bg-gray-900 dark:bg-gray-700 text-white whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">Direita</span></div>
+          </div>
+          <pre class="p-4 text-sm text-gray-700 dark:text-gray-300 overflow-x-auto"><code>&lt;x-app-tooltip text="Salvar" position="top"&gt;
+    &lt;x-button&gt;Salvar&lt;/x-button&gt;
+&lt;/x-app-tooltip&gt;</code></pre>
+        </div>
+        <div class="mt-3 text-sm text-gray-600 dark:text-gray-400"><strong>Props:</strong> text | position (top, bottom, left, right)</div>
+      </section>
+
+      <section>
+        <h3 class="text-2xl font-bold mb-2 text-gray-900 dark:text-white">28. Toast <span class="inline-flex items-center font-medium rounded-md px-2.5 py-1 text-xs bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300">x-app-toast</span></h3>
+        <p class="text-gray-500 dark:text-gray-400 mb-4">Notificacao temporaria (4s). Acionada via $dispatch.</p>
+        <div class="rounded-2xl shadow-lg bg-gray-50 dark:bg-gray-800/50 p-0">
+          <div class="p-4 border-b border-gray-200 dark:border-gray-700 flex flex-wrap gap-3" x-data>
+            <button class="inline-flex items-center justify-center font-medium rounded-lg px-4 py-2 text-sm bg-gray-200 text-gray-800 hover:bg-gray-300 dark:bg-gray-700 dark:text-gray-200" x-on:click="$dispatch('toast-info')">Info</button>
+            <button class="inline-flex items-center justify-center font-medium rounded-lg px-4 py-2 text-sm bg-emerald-600 text-white hover:bg-emerald-700" x-on:click="$dispatch('toast-success')">Success</button>
+            <button class="inline-flex items-center justify-center font-medium rounded-lg px-4 py-2 text-sm bg-amber-500 text-white hover:bg-amber-600" x-on:click="$dispatch('toast-warning')">Warning</button>
+            <button class="inline-flex items-center justify-center font-medium rounded-lg px-4 py-2 text-sm bg-red-600 text-white hover:bg-red-700" x-on:click="$dispatch('toast-danger')">Danger</button>
+          </div>
+          <pre class="p-4 text-sm text-gray-700 dark:text-gray-300 overflow-x-auto"><code>&lt;x-app-toast variant="success" position="top-center"&gt;Salvo!&lt;/x-app-toast&gt;
+&lt;div x-data&gt;&lt;x-button x-on:click="$dispatch('toast-success')"&gt;Salvar&lt;/x-button&gt;&lt;/div&gt;</code></pre>
+        </div>
+        <div class="mt-3 text-sm text-gray-600 dark:text-gray-400"><strong>Props:</strong> variant (info, success, warning, danger) | position (top-right, top-left, bottom-right, bottom-left, top-center)</div>
+      </section>
+
+      <section>
+        <h3 class="text-2xl font-bold mb-2 text-gray-900 dark:text-white">29. Table <span class="inline-flex items-center font-medium rounded-md px-2.5 py-1 text-xs bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300">x-app-table</span></h3>
+        <p class="text-gray-500 dark:text-gray-400 mb-4">Tabela responsiva com zebra opcional.</p>
+        <div class="rounded-2xl shadow-lg bg-gray-50 dark:bg-gray-800/50 p-0">
+          <div class="p-4 border-b border-gray-200 dark:border-gray-700 overflow-x-auto">
+            <table class="min-w-full divide-y divide-gray-200 dark:divide-gray-700">
+              <thead class="bg-gray-50 dark:bg-gray-800/50"><tr><th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase">Nome</th><th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase">Email</th><th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase">Status</th></tr></thead>
+              <tbody class="divide-y divide-gray-200 dark:divide-gray-700">
+                <tr class="bg-white dark:bg-gray-800/30"><td class="px-6 py-4 flex items-center gap-3"><div class="w-8 h-8 rounded-full bg-gray-200 dark:bg-gray-700 flex items-center justify-center text-sm font-semibold text-gray-600 dark:text-gray-300 shrink-0">AB</div>Ana</td><td class="px-6 py-4 text-gray-500 dark:text-gray-400">ana@email.com</td><td class="px-6 py-4"><span class="inline-flex items-center font-medium rounded-full px-2.5 py-1 text-xs bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300">Ativo</span></td></tr>
+                <tr class="bg-gray-50 dark:bg-gray-800/50"><td class="px-6 py-4 flex items-center gap-3"><div class="w-8 h-8 rounded-full bg-gray-200 dark:bg-gray-700 flex items-center justify-center text-sm font-semibold text-gray-600 dark:text-gray-300 shrink-0">CD</div>Carlos</td><td class="px-6 py-4 text-gray-500 dark:text-gray-400">carlos@email.com</td><td class="px-6 py-4"><span class="inline-flex items-center font-medium rounded-full px-2.5 py-1 text-xs bg-red-100 text-red-700 dark:bg-red-900/40 dark:text-red-300">Inativo</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <pre class="p-4 text-sm text-gray-700 dark:text-gray-300 overflow-x-auto"><code>&lt;x-app-table :striped="true"&gt;
+    &lt;x-slot:head&gt;
+        &lt;tr&gt;&lt;th class="px-6 py-3"&gt;Nome&lt;/th&gt;&lt;th class="px-6 py-3"&gt;Email&lt;/th&gt;&lt;/tr&gt;
+    &lt;/x-slot:head&gt;
+    &lt;tr&gt;&lt;td class="px-6 py-4"&gt;Ana&lt;/td&gt;&lt;td class="px-6 py-4"&gt;ana@email.com&lt;/td&gt;&lt;/tr&gt;
+&lt;/x-app-table&gt;</code></pre>
+        </div>
+        <div class="mt-3 text-sm text-gray-600 dark:text-gray-400"><strong>Props:</strong> striped (bool) &mdash; <strong>Slots:</strong> head, default (tbody rows)</div>
+      </section>
+
+      <section>
+        <h3 class="text-2xl font-bold mb-2 text-gray-900 dark:text-white">30. Todo List <span class="inline-flex items-center font-medium rounded-md px-2.5 py-1 text-xs bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300">Alpine (estatico)</span></h3>
+        <p class="text-gray-500 dark:text-gray-400 mb-4">Na versao Laravel e um componente Livewire. Aqui: Alpine.js (mesmo comportamento).</p>
+        <div class="rounded-2xl shadow-lg bg-gray-50 dark:bg-gray-800/50 p-0">
+          <div class="p-4 border-b border-gray-200 dark:border-gray-700">
+            <div x-data="{ todos: [{ id: 1, text: 'Exemplo de tarefa', done: false }], newTodo: '' }" class="space-y-4">
+              <form x-on:submit.prevent="if (newTodo.trim()) { todos.push({ id: Date.now(), text: newTodo.trim(), done: false }); newTodo = ''; }" class="flex gap-2">
+                <input type="text" x-model="newTodo" placeholder="Nova tarefa..." class="flex-1 px-4 py-2.5 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 text-sm">
+                <button type="submit" class="inline-flex items-center justify-center font-medium rounded-lg px-4 py-2 text-sm bg-blue-600 text-white hover:bg-blue-700">Adicionar</button>
+              </form>
+              <ul class="space-y-2">
+                <template x-for="t in todos" :key="t.id">
+                  <li class="flex items-center gap-3">
+                    <input type="checkbox" x-model="t.done" class="w-4.5 h-4.5 rounded border-gray-300 dark:border-gray-600 text-blue-600">
+                    <span class="flex-1 text-sm" :class="t.done && 'line-through text-gray-500 dark:text-gray-400'" x-text="t.text"></span>
+                    <button x-on:click="todos = todos.filter(x => x.id !== t.id)" class="text-red-600 dark:text-red-400 hover:underline text-sm">Excluir</button>
+                  </li>
+                </template>
+              </ul>
+            </div>
+          </div>
+          <pre class="p-4 text-sm text-gray-700 dark:text-gray-300 overflow-x-auto"><code>&lt;!-- Laravel: &lt;livewire:todo-list /&gt; --&gt;
+&lt;!-- Estatico: use Alpine (x-data, x-for, x-model) como acima --&gt;</code></pre>
+        </div>
+      </section>
+
+      <section>
+        <h3 class="text-2xl font-bold mb-2 text-gray-900 dark:text-white">Footer <span class="inline-flex items-center font-medium rounded-md px-2.5 py-1 text-xs bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300">x-app-footer</span></h3>
+        <p class="text-gray-500 dark:text-gray-400 mb-4">Rodape com 3 variantes. Veja o exemplo ao vivo no final desta pagina.</p>
+        <div class="rounded-2xl shadow-lg bg-gray-50 dark:bg-gray-800/50 p-0">
+          <pre class="p-4 text-sm text-gray-700 dark:text-gray-300 overflow-x-auto"><code>&lt;x-app-footer variant="glass"&gt;
+    &lt;span&gt;&amp;copy; 2026 Meu App&lt;/span&gt;
+    &lt;span&gt;Feito com Laravel&lt;/span&gt;
+&lt;/x-app-footer&gt;</code></pre>
+        </div>
+        <div class="mt-3 text-sm text-gray-600 dark:text-gray-400"><strong>Props:</strong> variant (default, glass, dark)</div>
+      </section>
+    </div>
+
+    <!-- FOOTER AO VIVO -->
+    <footer class="mt-16 py-6 border-t border-gray-200 dark:border-gray-800">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-gray-500 dark:text-gray-400">
+        <span>&copy; 2026 Meu App. Todos os direitos reservados.</span>
+        <span>Feito com Laravel, Livewire e Alpine.js</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- MODAIS (Alpine) -->
+  <template x-teleport="body">
+    <div x-data="modalStack()" x-on:open-modal-sm.window="open('modal-sm')" x-on:open-modal-md.window="open('modal-md')" x-on:open-modal-lg.window="open('modal-lg')" x-on:open-modal-xl.window="open('modal-xl')" x-on:open-modal-glass.window="open('modal-glass')" x-on:close-modal-sm.window="close('modal-sm')" x-on:close-modal-md.window="close('modal-md')" x-on:close-modal-lg.window="close('modal-lg')" x-on:close-modal-xl.window="close('modal-xl')" x-on:close-modal-glass.window="close('modal-glass')" x-on:keydown.escape.window="closeTop()">
+      <template x-for="(name, i) in stack" :key="name">
+        <div x-show="stack[stack.length-1] === name" x-transition:enter="ease-out duration-200" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" x-transition:leave="ease-in duration-150" x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0" class="fixed inset-0 z-50 flex items-center justify-center p-4" style="display: none;">
+          <div x-on:click="close(name)" class="absolute inset-0 bg-black/50 dark:bg-black/70 backdrop-blur-sm"></div>
+          <div x-on:click.stop class="relative rounded-2xl shadow-xl max-h-[90vh] overflow-y-auto w-full max-w-sm bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 p-6" :class="{ 'max-w-sm': name === 'modal-sm', 'max-w-md': name === 'modal-md', 'max-w-2xl': name === 'modal-lg', 'max-w-4xl': name === 'modal-xl', 'max-w-md backdrop-blur-md bg-white/80 dark:bg-gray-800/80 border-white/20': name === 'modal-glass' }">
+            <template x-if="name === 'modal-sm'"><div><h3 class="text-lg font-bold mb-2 text-gray-900 dark:text-white">Modal Small</h3><p class="text-gray-600 dark:text-gray-400">Modal pequeno.</p></div></template>
+            <template x-if="name === 'modal-md'"><div><h3 class="text-lg font-bold mb-2 text-gray-900 dark:text-white">Modal Medium</h3><p class="text-gray-600 dark:text-gray-400">Modal medio (padrao).</p></div></template>
+            <template x-if="name === 'modal-lg'"><div><h3 class="text-lg font-bold mb-2 text-gray-900 dark:text-white">Modal Large</h3><p class="text-gray-600 dark:text-gray-400">Modal grande.</p></div></template>
+            <template x-if="name === 'modal-xl'"><div><h3 class="text-lg font-bold mb-2 text-gray-900 dark:text-white">Modal Extra Large</h3><p class="text-gray-600 dark:text-gray-400">Modal extra grande.</p></div></template>
+            <template x-if="name === 'modal-glass'"><div><h3 class="text-lg font-bold mb-2 text-gray-900 dark:text-white">Modal Glass</h3><p class="text-gray-600 dark:text-gray-400">Modal semitransparente.</p></div></template>
+          </div>
+        </div>
+      </template>
+    </div>
+  </template>
+
+  <!-- TOASTS (Alpine) -->
+  <div x-data="toastStack()" x-on:toast-info.window="show('info', $event.detail?.message || 'Informacao: algo aconteceu.')" x-on:toast-success.window="show('success', $event.detail?.message || 'Sucesso: operacao concluida!')" x-on:toast-warning.window="show('warning', $event.detail?.message || 'Atencao: verifique os dados.')" x-on:toast-danger.window="show('danger', $event.detail?.message || 'Erro: algo deu errado.')" class="fixed top-4 right-4 z-[60] space-y-2 max-w-sm w-full pointer-events-none">
+    <template x-for="t in toasts" :key="t.id">
+      <div x-show="t.visible" x-transition class="pointer-events-auto rounded-xl shadow-lg border p-4 text-sm flex items-start gap-3" :class="{ 'bg-blue-50 dark:bg-blue-900/30 border-blue-200 dark:border-blue-800 text-blue-800 dark:text-blue-300': t.variant === 'info', 'bg-emerald-50 dark:bg-emerald-900/30 border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300': t.variant === 'success', 'bg-amber-50 dark:bg-amber-900/30 border-amber-200 dark:border-amber-800 text-amber-800 dark:text-amber-300': t.variant === 'warning', 'bg-red-50 dark:bg-red-900/30 border-red-200 dark:border-red-800 text-red-800 dark:text-red-300': t.variant === 'danger' }">
+        <span x-text="t.message"></span>
+      </div>
+    </template>
+  </div>
+
+  <script>
+    function modalStack() {
+      return { stack: [], open(name) { this.stack.push(name); }, close(name) { this.stack = this.stack.filter(n => n !== name); }, closeTop() { this.stack.pop(); } };
+    }
+    function toastStack() {
+      return {
+        toasts: [],
+        show(variant, message) {
+          const id = Date.now();
+          this.toasts.push({ id, variant, message, visible: true });
+          setTimeout(() => {
+            const t = this.toasts.find(x => x.id === id);
+            if (t) t.visible = false;
+            setTimeout(() => { this.toasts = this.toasts.filter(x => x.id !== id); }, 300);
+          }, 4000);
+        }
+      };
+    }
+  </script>
+
+</body>
+</html>
